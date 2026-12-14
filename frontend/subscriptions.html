@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscriptions | Dueday</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-nav">
+    <a class="brand" href="dashboard.html">Dueday</a>
+    <nav aria-label="Main" style="display:contents">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="subscriptions.html" aria-current="page">Subscriptions</a>
+      <a href="history.html">History</a>
+    </nav>
+    <button id="logout-button" class="btn btn-secondary" type="button">Log out</button>
+  </header>
+
+  <main class="container" id="main">
+    <div class="page-head">
+      <div class="grow">
+        <h1>Subscriptions</h1>
+        <p class="muted">Rows below are sample data until the API is connected.</p>
+      </div>
+      <div class="control">
+        <label for="filter-category">Category</label>
+        <select id="filter-category" name="category">
+          <option value="">All categories</option>
+          <option>Entertainment</option><option>Music</option><option>Software</option>
+          <option>Education</option><option>Health</option><option>Utilities</option><option>Other</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="sort-by">Sort by</label>
+        <select id="sort-by" name="sort">
+          <option value="due_date">Next due date</option>
+          <option value="cost">Cost</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Student 4: loading, error and success messages -->
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <div class="columns">
+      <section class="card card-flush col-wide" aria-label="Your subscriptions">
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Your subscriptions</caption>
+            <thead>
+              <tr><th scope="col">Name</th><th scope="col">Category</th><th scope="col">Cost</th><th scope="col">Next due</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody id="subscription-list">
+              <tr data-id="1">
+                <td><strong>Netflix</strong></td><td>Entertainment</td><td>$9.99</td><td>Dec 12</td>
+                <td><div class="actions">
+                  <button class="btn btn-secondary" type="button" data-action="pay" aria-label="Record payment for Netflix">Pay</button>
+                  <button class="btn btn-secondary" type="button" data-action="edit" aria-label="Edit Netflix">Edit</button>
+                  <button class="btn btn-danger" type="button" data-action="delete" aria-label="Delete Netflix">Delete</button>
+                </div></td>
+              </tr>
+              <tr data-id="2">
+                <td><strong>Spotify</strong></td><td>Music</td><td>$5.99</td><td>Dec 16</td>
+                <td><div class="actions">
+                  <button class="btn btn-secondary" type="button" data-action="pay" aria-label="Record payment for Spotify">Pay</button>
+                  <button class="btn btn-secondary" type="button" data-action="edit" aria-label="Edit Spotify">Edit</button>
+                  <button class="btn btn-danger" type="button" data-action="delete" aria-label="Delete Spotify">Delete</button>
+                </div></td>
+              </tr>
+              <tr data-id="3">
+                <td><strong>iCloud+</strong></td><td>Software</td><td>$2.99</td><td>Dec 18</td>
+                <td><div class="actions">
+                  <button class="btn btn-secondary" type="button" data-action="pay" aria-label="Record payment for iCloud+">Pay</button>
+                  <button class="btn btn-secondary" type="button" data-action="edit" aria-label="Edit iCloud+">Edit</button>
+                  <button class="btn btn-danger" type="button" data-action="delete" aria-label="Delete iCloud+">Delete</button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="subscription-empty" class="empty" hidden>No subscriptions yet. Add your first one using the form.</p>
+      </section>
+
+      <section class="card col-narrow" aria-labelledby="form-title">
+        <h2 id="form-title">Add subscription</h2>
+        <form id="subscription-form" novalidate>
+          <input type="hidden" id="subscription-id" name="id">
+          <div class="field">
+            <label for="sub-name">Name</label>
+            <input id="sub-name" name="name" type="text" maxlength="100" required aria-describedby="sub-name-error">
+            <p id="sub-name-error" class="error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="sub-category">Category</label>
+            <select id="sub-category" name="category" required aria-describedby="sub-category-error">
+              <option value="">Choose a category</option>
+              <option>Entertainment</option><option>Music</option><option>Software</option>
+              <option>Education</option><option>Health</option><option>Utilities</option><option>Other</option>
+            </select>
+            <p id="sub-category-error" class="error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="sub-cost">Cost per month</label>
+            <input id="sub-cost" name="cost" type="number" inputmode="decimal" step="0.01" min="0.01" required aria-describedby="sub-cost-error">
+            <!-- Example of an error state: remove "hidden" and set aria-invalid="true" on the input -->
+            <p id="sub-cost-error" class="error" hidden>Enter a cost greater than 0.</p>
+          </div>
+          <div class="field">
+            <label for="sub-due">Next due date</label>
+            <input id="sub-due" name="due_date" type="date" required aria-describedby="sub-due-error">
+            <p id="sub-due-error" class="error" hidden></p>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Save</button>
+            <button id="cancel-edit" class="btn btn-secondary" type="reset">Cancel</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Student 4: open this confirm box before deleting -->
+    <dialog id="delete-dialog" aria-labelledby="delete-title" style="border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--brown-900);max-width:24rem">
+      <h2 id="delete-title">Delete this subscription?</h2>
+      <p class="muted" style="margin-bottom:1rem">Its payment history will be deleted too.</p>
+      <form method="dialog" class="form-actions">
+        <button id="confirm-delete" class="btn" value="confirm">Delete</button>
+        <button class="btn btn-secondary" value="cancel">Keep it</button>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="js/ui.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

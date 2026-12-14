@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Dueday</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-nav">
+    <a class="brand" href="dashboard.html">Dueday</a>
+    <nav aria-label="Main" style="display:contents">
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="subscriptions.html">Subscriptions</a>
+      <a href="history.html">History</a>
+    </nav>
+    <button id="logout-button" class="btn btn-secondary" type="button">Log out</button>
+  </header>
+
+  <main class="container" id="main">
+    <h1>Dashboard</h1>
+    <p class="muted" style="margin-bottom:1.5rem">Your subscriptions at a glance. The numbers below are sample data until the API is connected.</p>
+
+    <!-- Student 4: loading and error messages -->
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <div class="grid-3">
+      <section class="card" aria-labelledby="total-label">
+        <p id="total-label" class="muted">Monthly total</p>
+        <p id="summary-total" class="stat">$55.96</p>
+      </section>
+      <section class="card" aria-labelledby="count-label">
+        <p id="count-label" class="muted">Active subscriptions</p>
+        <p id="summary-count" class="stat">5</p>
+      </section>
+      <section class="card" aria-labelledby="due-label">
+        <p id="due-label" class="muted">Due in the next 7 days</p>
+        <p class="stat"><span id="summary-due">3</span> <span class="tag tag-overdue">1 overdue</span></p>
+      </section>
+    </div>
+
+    <div class="columns">
+      <section class="card col-wide" aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title">Upcoming payments</h2>
+        <ul id="upcoming-list" class="item-list">
+          <li data-id="1">
+            <div class="grow"><strong>Netflix</strong><br><span class="muted">Due Dec 12, $9.99</span></div>
+            <span class="tag tag-overdue">Overdue</span>
+            <button class="btn" type="button" aria-label="Record payment for Netflix">Record payment</button>
+          </li>
+          <li data-id="2">
+            <div class="grow"><strong>Spotify</strong><br><span class="muted">Due Dec 16, $5.99</span></div>
+            <span class="tag tag-soon">In 2 days</span>
+            <button class="btn btn-secondary" type="button" aria-label="Record payment for Spotify">Record payment</button>
+          </li>
+          <li data-id="3">
+            <div class="grow"><strong>iCloud+</strong><br><span class="muted">Due Dec 18, $2.99</span></div>
+            <span class="tag tag-soon">In 4 days</span>
+            <button class="btn btn-secondary" type="button" aria-label="Record payment for iCloud+">Record payment</button>
+          </li>
+        </ul>
+        <p id="upcoming-empty" class="empty" hidden>Nothing is due in the next 7 days.</p>
+      </section>
+
+      <section class="card col-narrow" aria-labelledby="category-title">
+        <h2 id="category-title">Monthly cost by category</h2>
+        <ul id="category-list" class="bars">
+          <li><span>Health</span><div class="track" aria-hidden="true"><span style="width:100%"></span></div><span class="amount">$24.00</span></li>
+          <li><span>Education</span><div class="track" aria-hidden="true"><span style="width:54%"></span></div><span class="amount">$12.99</span></li>
+          <li><span>Entertainment</span><div class="track" aria-hidden="true"><span style="width:42%"></span></div><span class="amount">$9.99</span></li>
+          <li><span>Music</span><div class="track" aria-hidden="true"><span style="width:25%"></span></div><span class="amount">$5.99</span></li>
+          <li><span>Software</span><div class="track" aria-hidden="true"><span style="width:12%"></span></div><span class="amount">$2.99</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/ui.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

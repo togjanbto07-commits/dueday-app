@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment history | Dueday</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-nav">
+    <a class="brand" href="dashboard.html">Dueday</a>
+    <nav aria-label="Main" style="display:contents">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="subscriptions.html">Subscriptions</a>
+      <a href="history.html" aria-current="page">History</a>
+    </nav>
+    <button id="logout-button" class="btn btn-secondary" type="button">Log out</button>
+  </header>
+
+  <main class="container" id="main">
+    <div class="page-head">
+      <div class="grow">
+        <h1>Payment history</h1>
+        <p id="history-summary" class="muted">4 payments, $39.96 total (sample data)</p>
+      </div>
+      <div class="control" style="width:15rem">
+        <label for="history-subscription">Subscription</label>
+        <select id="history-subscription" name="subscription">
+          <option value="1">Netflix</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Student 4: loading and error messages -->
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section class="card card-flush" aria-label="Payments">
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Payments for the selected subscription</caption>
+          <thead>
+            <tr><th scope="col">Paid on</th><th scope="col">Amount</th><th scope="col">Next due after payment</th></tr>
+          </thead>
+          <tbody id="history-list">
+            <tr><td>Nov 12, 2026</td><td>$9.99</td><td>Dec 12, 2026</td></tr>
+            <tr><td>Oct 12, 2026</td><td>$9.99</td><td>Nov 12, 2026</td></tr>
+            <tr><td>Sep 12, 2026</td><td>$9.99</td><td>Oct 12, 2026</td></tr>
+            <tr><td>Aug 12, 2026</td><td>$9.99</td><td>Sep 12, 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="history-empty" class="empty" hidden>No payments recorded yet for this subscription.</p>
+    </section>
+  </main>
+
+  <script src="js/ui.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>

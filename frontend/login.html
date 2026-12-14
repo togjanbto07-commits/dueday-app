@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Dueday</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="auth">
+    <section class="auth-aside" aria-label="About Dueday">
+      <p class="brand">Dueday</p>
+      <h1>Never miss a renewal.</h1>
+      <p>Track every subscription, see what is due next and know your monthly total.</p>
+    </section>
+
+    <main class="auth-main" id="main">
+      <div class="card auth-card">
+        <!-- Student 4: show messages here (login failed, account created...) -->
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <h2 style="font-size:1.5rem">Log in</h2>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required aria-describedby="login-email-error">
+            <p id="login-email-error" class="error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-error">
+            <p id="login-password-error" class="error" hidden></p>
+          </div>
+          <button class="btn btn-block" type="submit">Log in</button>
+        </form>
+
+        <details>
+          <summary>New here? Create an account</summary>
+          <form id="register-form" novalidate>
+            <div class="field">
+              <label for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" required aria-describedby="register-email-error">
+              <p id="register-email-error" class="error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="register-password">Password</label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" required aria-describedby="register-password-error">
+              <p id="register-password-error" class="error" hidden></p>
+            </div>
+            <button class="btn btn-secondary btn-block" type="submit">Create account</button>
+          </form>
+        </details>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/ui.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>
