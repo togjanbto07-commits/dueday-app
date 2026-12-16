@@ -1,5 +1,5 @@
 // All requests to the backend go through this file (see docs/api-contract.md)
-const API_URL = "http://localhost:3000/api";
+const API_URL = "/api";
 
 function getToken() {
   return localStorage.getItem("token");
