@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: dueday
+      POSTGRES_PASSWORD: localdev
+      POSTGRES_DB: dueday
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - dueday_data:/var/lib/postgresql/data
+volumes:
+  dueday_data:
