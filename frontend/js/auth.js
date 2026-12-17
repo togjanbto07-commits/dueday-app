@@ -36,7 +36,7 @@ registerForm?.addEventListener("submit", async (event) => {
 
   const errors = {};
   if (!email) errors.email = "Enter your email";
-  if (password.length < 6) errors.password = "Password must have at least 6 characters";
+  if (password.length < 8) errors.password = "Password must have at least 8 characters";
   if (Object.keys(errors).length > 0) return showErrors(registerForm, errors);
 
   showStatus("Loading...");
@@ -47,7 +47,10 @@ registerForm?.addEventListener("submit", async (event) => {
   } catch (error) {
     showStatus("");
     if (error.status === 409) showErrors(registerForm, { email: "This email is already registered" });
-    else showStatus(error.message);
+    else {
+      showStatus(error.message);
+      showErrors(registerForm, error.fields || {});
+    }
   }
 });
 
@@ -114,6 +117,7 @@ async function loadDashboard(message = "") {
     const overdueTag = document.getElementById("summary-overdue");
     overdueTag.textContent = overdue + " overdue";
     overdueTag.hidden = overdue === 0;
+    overdueTag.style.display = overdue === 0 ? "none" : ""; // .tag sets display, which beats the hidden attribute
 
     upcomingList.replaceChildren(...upcoming.map(upcomingRow));
     document.getElementById("upcoming-empty").hidden = upcoming.length > 0;
